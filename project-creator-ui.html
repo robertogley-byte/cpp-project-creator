@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPP Project Creator - Wise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+            color: #2d3748;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e53e3e;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00b9ff;
+            box-shadow: 0 0 0 3px rgba(0, 185, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group.large-text textarea {
+            min-height: 150px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #00b9ff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #00a3e0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 185, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .preview-toggle {
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .preview-toggle button {
+            background: #edf2f7;
+            color: #4a5568;
+            border: 1px solid #cbd5e0;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preview-toggle button:hover {
+            background: #e2e8f0;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            border-left: 4px solid #00b9ff;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+
+        .info-box h3 {
+            color: #2c5282;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #2c5282;
+            font-size: 13px;
+        }
+
+        .info-box li {
+            margin-bottom: 4px;
+        }
+
+        .tag-input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            min-height: 42px;
+        }
+
+        .tag {
+            background: #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            color: #718096;
+            font-weight: bold;
+        }
+
+        .tag-remove:hover {
+            color: #2d3748;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Create New CPP Project</h1>
+            <p>This will create a Jira ticket in the CPP board and generate a project section in your team's 1-pager</p>
+        </div>
+
+        <div class="info-box">
+            <h3>What will be created:</h3>
+            <ul>
+                <li>Jira "Idea" ticket in the Central Product Plan (CPP) project</li>
+                <li>Project section in your team's quarterly 1-pager (Confluence)</li>
+                <li>Automatic rollup to squad 1-pager</li>
+            </ul>
+        </div>
+
+        <form id="projectForm">
+            <div class="form-card">
+                <div class="form-section">
+                    <div class="section-title">Basic Information</div>
+
+                    <div class="form-group">
+                        <label for="projectTitle">Project Title <span class="required">*</span></label>
+                        <input type="text" id="projectTitle" placeholder="e.g., Permission Presets" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="squad">Squad <span class="required">*</span></label>
+                            <select id="squad" required>
+                                <option value="">Select squad...</option>
+                                <option value="acquiring">Acquiring</option>
+                                <option value="business-account">Business Account</option>
+                                <option value="consumer-account">Consumer Account</option>
+                                <option value="grow">Grow</option>
+                                <option value="onboarding">Onboarding</option>
+                                <option value="receive">Receive</option>
+                                <option value="send">Send</option>
+                                <option value="spend">Spend</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="team">Team <span class="required">*</span></label>
+                            <select id="team" required>
+                                <option value="">Select team...</option>
+                                <option value="bam">Business Account Management (BAM)</option>
+                                <option value="bax">Business Account Experience (BAX)</option>
+                                <option value="integrations">Account Integrations & Reporting</option>
+                                <option value="onboarding">Business Onboarding</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assignee">Project Owner <span class="required">*</span></label>
+                            <input type="text" id="assignee" placeholder="Enter email or @mention" required>
+                            <div class="hint">This person will be assigned to the CPP ticket</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority</label>
+                            <select id="priority">
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">Project Details</div>
+
+                    <div class="form-group large-text">
+                        <label for="problem">Problem / Context <span class="required">*</span></label>
+                        <textarea id="problem" placeholder="What problem are we solving? Why is this important?" required></textarea>
+                        <div class="hint">Describe the problem or opportunity this project addresses</div>
+                    </div>
+
+                    <div class="form-group large-text">
+                        <label for="solution">Proposed Solution <span class="required">*</span></label>
+                        <textarea id="solution" placeholder="What will be done to address this?" required></textarea>
+                        <div class="hint">Describe what will be built or implemented</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="impact">Expected Impact</label>
+                        <textarea id="impact" placeholder="What is the expected business impact? (revenue, volume, efficiency, etc.)"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">Timeline & Metrics</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="releaseDate">Target Release Date</label>
+                            <input type="date" id="releaseDate">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="status">Current Status</label>
+                            <select id="status">
+                                <option value="not-started">Not Started</option>
+                                <option value="discovery">Discovery</option>
+                                <option value="planning">Planning</option>
+                                <option value="in-progress">In Progress</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="effort">Engineering Effort (months)</label>
+                            <input type="number" id="effort" step="0.5" min="0" placeholder="e.g., 3.5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keyResults">Key Results / Success Metrics</label>
+                        <textarea id="keyResults" placeholder="How will we measure success? e.g., 'Increase invite completion rate from 72% to 75%'"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">Additional Information</div>
+
+                    <div class="form-group">
+                        <label for="relatedLinks">Related Links</label>
+                        <textarea id="relatedLinks" placeholder="Links to PRDs, designs, wikis, etc. (one per line)"></textarea>
+                        <div class="hint">Links to supporting documentation, PRDs, design files, etc.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="labels">Labels (optional)</label>
+                        <input type="text" id="labels" placeholder="Press Enter to add labels">
+                        <div class="hint">Add tags for easier filtering (e.g., compliance, MUA, groups)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">Create Project</button>
+                <button type="button" class="btn btn-secondary" onclick="previewOutput()">Preview Output</button>
+                <button type="reset" class="btn btn-secondary">Clear Form</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('projectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = {
+                title: document.getElementById('projectTitle').value,
+                squad: document.getElementById('squad').value,
+                team: document.getElementById('team').value,
+                assignee: document.getElementById('assignee').value,
+                priority: document.getElementById('priority').value,
+                problem: document.getElementById('problem').value,
+                solution: document.getElementById('solution').value,
+                impact: document.getElementById('impact').value,
+                startDate: document.getElementById('startDate').value,
+                releaseDate: document.getElementById('releaseDate').value,
+                status: document.getElementById('status').value,
+                effort: document.getElementById('effort').value,
+                keyResults: document.getElementById('keyResults').value,
+                relatedLinks: document.getElementById('relatedLinks').value,
+                labels: document.getElementById('labels').value
+            };
+
+            console.log('Project Data:', formData);
+            alert('Project creation would be triggered here!\n\nThis will create:\n1. Jira CPP ticket\n2. Confluence project 1-pager section\n3. Update team and squad rollups');
+        });
+
+        function previewOutput() {
+            alert('Preview feature - would show:\n\n1. Jira ticket preview\n2. Confluence page markdown\n3. Rollup summary');
+        }
+    </script>
+</body>
+</html>
